@@ -43,9 +43,12 @@ function resize() {
     view.height = window.innerHeight;
 
     for (const [name, canvas] of Object.entries(canvases)) {
-        canvas.width = Math.round(view.width * dpr);
-        canvas.height = Math.round(view.height * dpr);
-        contexts[name].setTransform(dpr, 0, 0, dpr, 0, 0);
+        // The sky is soft (gradients, glow), so 1× is enough there and saves
+        // about three quarters of the drawing work on Retina screens.
+        const scale = name === "sky" ? 1 : dpr;
+        canvas.width = Math.round(view.width * scale);
+        canvas.height = Math.round(view.height * scale);
+        contexts[name].setTransform(scale, 0, 0, scale, 0, 0);
     }
 
     for (const part of parts) part.resize?.(view, contexts[part.layer]);

@@ -41,6 +41,7 @@ js/fireworks.js   rockets and bursts
 js/countdown.js   New Year countdown (Helsinki time)
 js/greeting.js    personal greeting from the link + "Create card" dialog
 js/random.js      seeded random numbers (same forest on every visit)
+assets/           icon (SVG + iPhone PNG) and the link-preview image
 ```
 
 ## Credits
