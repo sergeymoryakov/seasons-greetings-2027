@@ -45,9 +45,7 @@ js/random.js      seeded random numbers (same forest on every visit)
 
 ## Credits
 
-Made by Sergey Moryakov with help from my buddy
-[Claude](https://claude.ai) (Anthropic), who wrote much of the code with me
-in Claude Code.
+Made by Sergey Moryakov with help from [Claude](https://claude.ai).
 
 ## License
 
