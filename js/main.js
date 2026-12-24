@@ -1,6 +1,9 @@
 // Sets up the canvas layers, runs the animation loop and handles
 // pause, "reduce motion", hidden tabs and window resizing.
 
+import { createSky } from "./sky.js";
+import { createAurora } from "./aurora.js";
+
 const canvases = {
     sky: document.getElementById("sky"),
     land: document.getElementById("land"),
@@ -125,4 +128,4 @@ window.addEventListener("pointermove", (e) => {
     targetWind = (e.clientX / view.width - 0.5) * 2;
 });
 
-initScene([]);
+initScene([createSky(), createAurora()]);
