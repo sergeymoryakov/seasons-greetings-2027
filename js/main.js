@@ -1,0 +1,128 @@
+// Sets up the canvas layers, runs the animation loop and handles
+// pause, "reduce motion", hidden tabs and window resizing.
+
+const canvases = {
+    sky: document.getElementById("sky"),
+    land: document.getElementById("land"),
+    snow: document.getElementById("snow"),
+};
+const contexts = {
+    sky: canvases.sky.getContext("2d"),
+    land: canvases.land.getContext("2d"),
+    snow: canvases.snow.getContext("2d"),
+};
+const toggleButton = document.getElementById("motion-toggle");
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+// Scene parts. Each may have resize(view), update(dt, t, wind) and draw(ctx, t).
+// "layer" says which canvas it is drawn on (land is drawn once per resize).
+const parts = [];
+
+const view = { width: 0, height: 0 };
+let running = !reducedMotion.matches;
+let frameId = null;
+let lastTime = 0;
+let wind = 0; // -1 (left) … +1 (right)
+let targetWind = 0;
+
+/** Matches canvas pixels to the screen (sharp on Retina, capped at 2× for speed). */
+function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    view.width = window.innerWidth;
+    view.height = window.innerHeight;
+
+    for (const [name, canvas] of Object.entries(canvases)) {
+        canvas.width = Math.round(view.width * dpr);
+        canvas.height = Math.round(view.height * dpr);
+        contexts[name].setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    for (const part of parts) part.resize?.(view, contexts[part.layer]);
+
+    // The landscape doesn't move, so it is drawn only here.
+    contexts.land.clearRect(0, 0, view.width, view.height);
+    for (const part of parts) {
+        if (part.layer === "land") part.draw(contexts.land);
+    }
+
+    renderFrame(performance.now(), 0);
+}
+
+/** Draws one frame. dt = seconds since the last frame (0 = still picture). */
+function renderFrame(time, dt) {
+    const t = time / 1000;
+    wind += (targetWind - wind) * Math.min(dt * 1.5, 1); // ease towards the pointer
+
+    contexts.sky.clearRect(0, 0, view.width, view.height);
+    contexts.snow.clearRect(0, 0, view.width, view.height);
+
+    for (const part of parts) {
+        if (part.layer === "land") continue;
+        part.update?.(dt, t, wind);
+        part.draw(contexts[part.layer], t);
+    }
+}
+
+function loop(time) {
+    const dt = Math.min((time - lastTime) / 1000, 0.05); // avoid jumps after a lag
+    lastTime = time;
+    renderFrame(time, dt);
+    frameId = requestAnimationFrame(loop);
+}
+
+function start() {
+    if (frameId !== null) return;
+    lastTime = performance.now();
+    frameId = requestAnimationFrame(loop);
+}
+
+function stop() {
+    if (frameId === null) return;
+    cancelAnimationFrame(frameId);
+    frameId = null;
+}
+
+function setRunning(value) {
+    running = value;
+    toggleButton.textContent = running ? "Pause animation" : "Play animation";
+    toggleButton.setAttribute("aria-pressed", String(!running));
+    if (running && !document.hidden) start();
+    else stop();
+}
+
+/** Registers scene parts and starts the scene. */
+function initScene(sceneParts) {
+    parts.push(...sceneParts);
+    resize();
+    setRunning(running);
+}
+
+// ---------- Events ----------
+toggleButton.addEventListener("click", () => setRunning(!running));
+
+// Follow the system setting if it changes while the page is open.
+reducedMotion.addEventListener("change", (e) => setRunning(!e.matches));
+
+// Save battery: stop drawing while the tab is hidden.
+document.addEventListener("visibilitychange", () => {
+    if (document.hidden) stop();
+    else if (running) start();
+});
+
+// Resize at most once per frame.
+let resizePending = false;
+window.addEventListener("resize", () => {
+    if (resizePending) return;
+    resizePending = true;
+    requestAnimationFrame(() => {
+        resizePending = false;
+        resize();
+    });
+});
+
+// Wind follows the mouse or finger horizontally.
+window.addEventListener("pointermove", (e) => {
+    targetWind = (e.clientX / view.width - 0.5) * 2;
+});
+
+initScene([]);

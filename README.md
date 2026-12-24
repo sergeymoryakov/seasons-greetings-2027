@@ -4,8 +4,8 @@ An animated winter greeting card that is drawn live in the browser: starry sky,
 northern lights, snowy pine forest, a cabin with a warm window and falling snow.
 No photos, no frameworks, no build step.
 
-- **Live:** https://sergeymoryakov.github.io/seasons-greetings-2027/ (planned)
-- **Also at:** https://greetings.moryakov.pro (planned, temporary for the 2026/27 season)
+- **Live:** <https://sergeymoryakov.github.io/seasons-greetings-2027/> (planned)
+- **Also at:** <https://greetings.moryakov.pro> (planned, temporary for the 2026/27 season)
 
 ## Features
 
@@ -21,12 +21,12 @@ No photos, no frameworks, no build step.
 python3 -m http.server 8000
 ```
 
-Then open http://localhost:8000. (A local server is needed because the
+Then open <http://localhost:8000>. (A local server is needed because the
 JavaScript uses ES modules, which browsers don't load from `file://`.)
 
 ## Structure
 
-```
+```text
 index.html        page structure and text
 css/style.css     layout, colours (CSS variables), buttons
 js/main.js        sets up the canvases, animation loop, pause and resize

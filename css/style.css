@@ -1,0 +1,155 @@
+/* ---------- Design tokens ---------- */
+:root {
+    --color-night: #050a1a;
+    --color-sky-mid: #0b2240;
+    --color-horizon: #2b4564;
+    --color-text: #f5f7ff;
+    --color-muted: #d3deef;
+    --color-accent: #a8ffd2; /* aurora green */
+    --color-focus: #ffd27a; /* warm window light */
+    --color-panel: rgb(5 10 26 / 0.6);
+
+    --space-xs: 0.5rem;
+    --space-s: 1rem;
+    --space-m: 1.5rem;
+    --space-l: 2.5rem;
+
+    --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+        sans-serif;
+
+    --text-shadow: 0 0 2px rgb(0 0 0 / 0.8), 0 0 24px rgb(0 0 0 / 0.6);
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    min-height: 100%;
+}
+
+body {
+    min-height: 100svh;
+    color: var(--color-text);
+    font-family: var(--font-body);
+    line-height: 1.5;
+    /* Fallback scene if JavaScript or canvas is unavailable */
+    background: linear-gradient(var(--color-night), var(--color-sky-mid) 65%, var(--color-horizon));
+}
+
+/* Full-screen canvas layers behind the text */
+.layer {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* ---------- Greeting card text ---------- */
+.card {
+    position: relative;
+    z-index: 1;
+    max-width: 40rem;
+    margin-inline: auto;
+    padding: clamp(2rem, 9vh, 6rem) var(--space-m) var(--space-l);
+    text-align: center;
+    text-shadow: var(--text-shadow);
+    animation: fade-in 2.5s ease-out both;
+}
+
+.eyebrow {
+    margin: 0;
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+}
+
+.title {
+    margin: 0.15em 0 0.25em;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(2.5rem, 10vw, 5rem);
+    line-height: 1.1;
+}
+
+.message {
+    margin: 0 auto var(--space-s);
+    max-width: 32ch;
+    font-size: clamp(1.05rem, 2.6vw, 1.3rem);
+    color: var(--color-muted);
+}
+
+.signature {
+    margin: 0;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1.1rem;
+}
+
+@keyframes fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(0.75rem);
+    }
+}
+
+/* ---------- Footer and controls ---------- */
+.site-footer {
+    position: fixed;
+    z-index: 2;
+    inset: auto 0 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-xs) var(--space-s);
+    padding: var(--space-l) var(--space-s) var(--space-s);
+    /* Dark fade so text stays readable on the light snow */
+    background: linear-gradient(transparent, rgb(5 10 26 / 0.75));
+}
+
+.button {
+    min-height: 44px; /* comfortable touch target */
+    padding: 0.5rem 1.1rem;
+    font: inherit;
+    color: var(--color-text);
+    background: var(--color-panel);
+    border: 1px solid rgb(255 255 255 / 0.45);
+    border-radius: 999px;
+    cursor: pointer;
+}
+
+.button:hover {
+    background: rgb(5 10 26 / 0.85);
+}
+
+.credit {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--color-muted);
+}
+
+.credit a {
+    color: inherit;
+}
+
+:focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 3px;
+}
+
+/* ---------- Reduced motion: no text animation ---------- */
+@media (prefers-reduced-motion: reduce) {
+    .card {
+        animation: none;
+    }
+}

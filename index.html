@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Season's Greetings 2027 · Aurora Night over Finland</title>
+        <meta
+            name="description"
+            content="An animated winter greeting card: northern lights, a snowy forest and falling snow, drawn live in your browser."
+        />
+        <meta name="theme-color" content="#050a1a" />
+        <link rel="stylesheet" href="css/style.css" />
+    </head>
+    <body>
+        <!-- Scene layers, back to front. Decorative only, so hidden from screen readers. -->
+        <canvas id="sky" class="layer" aria-hidden="true"></canvas>
+        <canvas id="land" class="layer" aria-hidden="true"></canvas>
+        <canvas id="snow" class="layer" aria-hidden="true"></canvas>
+
+        <main class="card">
+            <p class="eyebrow">Aurora Night over Finland</p>
+            <h1 class="title">Season's Greetings</h1>
+            <p class="message">
+                Wishing you a peaceful Christmas and a happy, healthy New Year 2027.
+            </p>
+            <p class="signature">Warm wishes from Finland</p>
+        </main>
+
+        <footer class="site-footer">
+            <button id="motion-toggle" class="button" type="button" aria-pressed="false">
+                Pause animation
+            </button>
+            <p class="credit">
+                Drawn live in your browser ·
+                <a href="https://github.com/sergeymoryakov/seasons-greetings-2027">Source code</a>
+            </p>
+        </footer>
+
+        <script type="module" src="js/main.js"></script>
+    </body>
+</html>
