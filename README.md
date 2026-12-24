@@ -1,0 +1,42 @@
+# Season's Greetings 2027: Aurora Night over Finland
+
+An animated winter greeting card that is drawn live in the browser: starry sky,
+northern lights, snowy pine forest, a cabin with a warm window and falling snow.
+No photos, no frameworks, no build step.
+
+- **Live:** https://sergeymoryakov.github.io/seasons-greetings-2027/ (planned)
+- **Also at:** https://greetings.moryakov.pro (planned, temporary for the 2026/27 season)
+
+## Features
+
+- Canvas-drawn sky, twinkling stars and a moving aurora
+- Layered snow (behind and in front of the forest); move the mouse to change the wind
+- **Pause animation** button; respects the system "reduce motion" setting
+- Pauses itself when the browser tab is hidden (saves battery)
+- Planned: plane and sleigh flybys, New Year countdown with fireworks, personal greeting links
+
+## Run locally
+
+```bash
+python3 -m http.server 8000
+```
+
+Then open http://localhost:8000. (A local server is needed because the
+JavaScript uses ES modules, which browsers don't load from `file://`.)
+
+## Structure
+
+```
+index.html        page structure and text
+css/style.css     layout, colours (CSS variables), buttons
+js/main.js        sets up the canvases, animation loop, pause and resize
+js/sky.js         night-sky gradient and stars
+js/aurora.js      northern lights
+js/landscape.js   hills, pine forest, cabin (drawn once per resize)
+js/snow.js        snow layers
+js/random.js      seeded random numbers (same forest on every visit)
+```
+
+## License
+
+MIT, see [LICENSE](LICENSE).

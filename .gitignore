@@ -1,0 +1,15 @@
+# macOS
+.DS_Store
+
+# Secrets: never commit
+.env*
+*.pem
+*.key
+*.p12
+id_rsa*
+credentials*
+secrets*
+
+# Editor / tools
+.vscode/
+node_modules/
