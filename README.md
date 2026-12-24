@@ -14,7 +14,8 @@ No photos, no frameworks, no build step.
 - **Pause animation** button; respects the system "reduce motion" setting
 - Pauses itself when the browser tab is hidden (saves battery)
 - An airliner with real navigation lights (red left, green right, white strobes) and, now and then, Santa's sleigh
-- Planned: New Year countdown with fireworks, personal greeting links
+- Countdown to New Year in Helsinki; fireworks start by themselves at midnight (first hour), or any time with the **Fireworks** button
+- Planned: personal greeting links
 
 ## Run locally
 
@@ -36,6 +37,8 @@ js/aurora.js      northern lights
 js/landscape.js   hills, pine forest, cabin (drawn once per resize)
 js/snow.js        snow layers
 js/flybys.js      airliner and sleigh crossing the sky
+js/fireworks.js   rockets and bursts
+js/countdown.js   New Year countdown (Helsinki time)
 js/random.js      seeded random numbers (same forest on every visit)
 ```
 

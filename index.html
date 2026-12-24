@@ -23,12 +23,17 @@
                 Wishing you a peaceful Christmas and a happy, healthy New Year 2027.
             </p>
             <p class="signature">Warm wishes from Finland</p>
+            <!-- role="timer": screen readers don't announce every second -->
+            <p id="countdown" class="countdown" role="timer"></p>
         </main>
 
         <footer class="site-footer">
-            <button id="motion-toggle" class="button" type="button" aria-pressed="false">
-                Pause animation
-            </button>
+            <div class="controls">
+                <button id="motion-toggle" class="button" type="button" aria-pressed="false">
+                    Pause animation
+                </button>
+                <button id="fireworks-button" class="button" type="button">Fireworks</button>
+            </div>
             <p class="credit">
                 Made by Sergey Moryakov with help from my buddy
                 <a href="https://claude.ai">Claude</a> ·

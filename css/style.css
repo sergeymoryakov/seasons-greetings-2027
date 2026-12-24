@@ -87,6 +87,21 @@ body {
     font-size: 1.1rem;
 }
 
+.countdown {
+    display: inline-block;
+    margin: var(--space-m) 0 0;
+    padding: 0.35rem 1rem;
+    font-size: 0.95rem;
+    font-variant-numeric: tabular-nums; /* digits keep their width, no jitter */
+    color: var(--color-text);
+    background: var(--color-panel);
+    border-radius: 999px;
+}
+
+.countdown:empty {
+    display: none;
+}
+
 @keyframes fade-in {
     from {
         opacity: 0;
@@ -107,6 +122,12 @@ body {
     padding: var(--space-l) var(--space-s) var(--space-s);
     /* Dark fade so text stays readable on the light snow */
     background: linear-gradient(transparent, rgb(5 10 26 / 0.75));
+}
+
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
 }
 
 .button {

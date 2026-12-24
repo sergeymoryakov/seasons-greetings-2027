@@ -22,7 +22,7 @@ Project notes for Claude Code. Workspace rules: `~/Digital-Projects/CLAUDE.md`.
 - [x] 2 Sky, stars, aurora
 - [x] 3 Forest, cabin, layered snow
 - [x] 4 Plane and sleigh flybys
-- [ ] 5 New Year countdown (Helsinki time) + fireworks + preview button
+- [x] 5 New Year countdown (Helsinki time) + fireworks + preview button
 - [ ] 6 Personal greeting link `?to=&from=` + "Create your card" form (text only, no HTML injection)
 - [ ] 7 Social preview image, favicon, meta tags, performance pass
 - [ ] 8 gitleaks → push → GitHub Pages → greetings.moryakov.pro

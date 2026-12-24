@@ -6,6 +6,8 @@ import { createAurora } from "./aurora.js";
 import { createLandscape } from "./landscape.js";
 import { createSnow } from "./snow.js";
 import { createFlybys } from "./flybys.js";
+import { createFireworks } from "./fireworks.js";
+import { startCountdown } from "./countdown.js";
 
 const canvases = {
     sky: document.getElementById("sky"),
@@ -18,6 +20,8 @@ const contexts = {
     snow: canvases.snow.getContext("2d"),
 };
 const toggleButton = document.getElementById("motion-toggle");
+const fireworksButton = document.getElementById("fireworks-button");
+const countdownElement = document.getElementById("countdown");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 // Scene parts. Each may have resize(view), update(dt, t, wind) and draw(ctx, t).
@@ -131,11 +135,22 @@ window.addEventListener("pointermove", (e) => {
     targetWind = (e.clientX / view.width - 0.5) * 2;
 });
 
+const fireworks = createFireworks();
+
+// A click is the visitor's own choice, so it also starts a paused scene.
+fireworksButton.addEventListener("click", () => {
+    fireworks.play(8);
+    if (!running) setRunning(true);
+});
+
+startCountdown(countdownElement, (celebrating) => fireworks.setAuto(celebrating));
+
 // Back to front. Far snow is on the sky canvas, so it falls behind the trees.
 initScene([
     createSky(),
     createAurora(),
     createFlybys(),
+    fireworks,
     createSnow({ layer: "sky", density: 1.2, maxFlakes: 250, radius: [0.6, 1.3], speed: [15, 30], opacity: 0.6 }),
     createLandscape(),
     createSnow({ layer: "snow", density: 0.6, maxFlakes: 120, radius: [1.2, 2.2], speed: [30, 55], opacity: 0.8 }),
