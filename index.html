@@ -18,6 +18,7 @@
         <canvas id="snow" class="layer" aria-hidden="true"></canvas>
 
         <main class="card">
+            <p id="dear" class="dear" hidden></p>
             <h1 class="title">Season's Greetings</h1>
             <p class="message">
                 Wishing you a peaceful Christmas and a happy, healthy New Year 2027.
@@ -29,10 +30,11 @@
 
         <footer class="site-footer">
             <div class="controls">
-                <button id="motion-toggle" class="button" type="button" aria-pressed="false">
-                    Pause animation
+                <button id="motion-toggle" class="button" type="button" aria-label="Pause animation">
+                    Pause
                 </button>
                 <button id="fireworks-button" class="button" type="button">Fireworks</button>
+                <button id="create-card-button" class="button" type="button">Create card</button>
             </div>
             <p class="credit">
                 Made by Sergey Moryakov with help from my buddy
@@ -40,6 +42,30 @@
                 <a href="https://github.com/sergeymoryakov/seasons-greetings-2027">Source code</a>
             </p>
         </footer>
+
+        <dialog id="card-dialog" class="dialog" aria-labelledby="card-dialog-title">
+            <form class="card-form">
+                <h2 id="card-dialog-title">Create your card</h2>
+                <p>Add names, then copy the link and send it to someone.</p>
+
+                <label for="to-input">To</label>
+                <input id="to-input" name="to" type="text" maxlength="40" autocomplete="off" placeholder="e.g. Anna" />
+
+                <label for="from-input">From</label>
+                <input id="from-input" name="from" type="text" maxlength="40" autocomplete="off" placeholder="e.g. Sergey" />
+
+                <label for="link-output">Your link</label>
+                <input id="link-output" name="link" type="text" readonly />
+
+                <div class="dialog-actions">
+                    <button id="copy-link" class="button button-primary" type="button">Copy link</button>
+                    <button id="share-link" class="button" type="button" hidden>Share…</button>
+                    <a id="preview-link" class="button" href="./">Preview</a>
+                    <button id="close-dialog" class="button" type="button">Close</button>
+                </div>
+                <p id="copy-status" class="copy-status" role="status"></p>
+            </form>
+        </dialog>
 
         <script type="module" src="js/main.js"></script>
     </body>

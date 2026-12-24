@@ -11,11 +11,11 @@ No photos, no frameworks, no build step.
 
 - Canvas-drawn sky, twinkling stars and a moving aurora
 - Layered snow (behind and in front of the forest); move the mouse to change the wind
-- **Pause animation** button; respects the system "reduce motion" setting
+- **Pause** button; respects the system "reduce motion" setting
 - Pauses itself when the browser tab is hidden (saves battery)
 - An airliner with real navigation lights (red left, green right, white strobes) and, now and then, Santa's sleigh
 - Countdown to New Year in Helsinki; fireworks start by themselves at midnight (first hour), or any time with the **Fireworks** button
-- Planned: personal greeting links
+- Personal cards: a link like `?to=Anna&from=Sergey` shows "Dear Anna," and "Warm wishes, Sergey"; the **Create card** button builds the link (Copy / Share)
 
 ## Run locally
 
@@ -39,6 +39,7 @@ js/snow.js        snow layers
 js/flybys.js      airliner and sleigh crossing the sky
 js/fireworks.js   rockets and bursts
 js/countdown.js   New Year countdown (Helsinki time)
+js/greeting.js    personal greeting from the link + "Create card" dialog
 js/random.js      seeded random numbers (same forest on every visit)
 ```
 

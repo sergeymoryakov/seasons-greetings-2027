@@ -64,6 +64,13 @@ body {
     animation: fade-in 2.5s ease-out both;
 }
 
+.dear {
+    margin: 0;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: clamp(1.2rem, 4vw, 1.6rem);
+}
+
 .title {
     margin: 0.15em 0 0.25em;
     font-family: var(--font-display);
@@ -145,6 +152,23 @@ body {
     background: rgb(5 10 26 / 0.85);
 }
 
+.button-primary {
+    color: var(--color-night);
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+}
+
+.button-primary:hover {
+    background: #d2ffe8;
+}
+
+/* Links styled as buttons */
+a.button {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+}
+
 .credit {
     margin: 0;
     font-size: 0.85rem;
@@ -158,6 +182,68 @@ body {
 :focus-visible {
     outline: 3px solid var(--color-focus);
     outline-offset: 3px;
+}
+
+/* ---------- "Create your card" dialog ---------- */
+.dialog {
+    width: min(26rem, calc(100% - 2rem));
+    padding: var(--space-m);
+    color: var(--color-text);
+    background: #0b1630;
+    border: 1px solid rgb(255 255 255 / 0.25);
+    border-radius: 1rem;
+}
+
+.dialog::backdrop {
+    background: rgb(0 0 0 / 0.6);
+}
+
+.dialog h2 {
+    margin: 0 0 var(--space-xs);
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 1.6rem;
+}
+
+.dialog p {
+    margin: 0 0 var(--space-s);
+    color: var(--color-muted);
+}
+
+.card-form label {
+    display: block;
+    margin-top: var(--space-s);
+    font-size: 0.9rem;
+}
+
+.card-form input {
+    width: 100%;
+    min-height: 44px;
+    margin-top: 0.25rem;
+    padding: 0.5rem 0.75rem;
+    font: inherit;
+    color: var(--color-text);
+    background: rgb(255 255 255 / 0.08);
+    border: 1px solid rgb(255 255 255 / 0.4);
+    border-radius: 0.5rem;
+}
+
+.card-form input[readonly] {
+    font-size: 0.85rem;
+    color: var(--color-muted);
+}
+
+.dialog-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+    margin-top: var(--space-m);
+}
+
+.copy-status:not(:empty) {
+    margin: var(--space-s) 0 0;
+    color: var(--color-accent);
 }
 
 /* ---------- Reduced motion: no text animation ---------- */

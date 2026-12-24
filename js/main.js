@@ -8,6 +8,7 @@ import { createSnow } from "./snow.js";
 import { createFlybys } from "./flybys.js";
 import { createFireworks } from "./fireworks.js";
 import { startCountdown } from "./countdown.js";
+import { readGreeting, applyGreeting, setupCardDialog } from "./greeting.js";
 
 const canvases = {
     sky: document.getElementById("sky"),
@@ -94,8 +95,9 @@ function stop() {
 
 function setRunning(value) {
     running = value;
-    toggleButton.textContent = running ? "Pause animation" : "Play animation";
-    toggleButton.setAttribute("aria-pressed", String(!running));
+    // Short visible label; the full name is for screen readers
+    toggleButton.textContent = running ? "Pause" : "Play";
+    toggleButton.setAttribute("aria-label", running ? "Pause animation" : "Play animation");
     if (running && !document.hidden) start();
     else stop();
 }
@@ -133,6 +135,17 @@ window.addEventListener("resize", () => {
 // Wind follows the mouse or finger horizontally.
 window.addEventListener("pointermove", (e) => {
     targetWind = (e.clientX / view.width - 0.5) * 2;
+});
+
+// Personal greeting from the link, and the "Create your card" dialog
+applyGreeting(readGreeting(window.location.search), {
+    dear: document.getElementById("dear"),
+    signature: document.querySelector(".signature"),
+});
+setupCardDialog({
+    openButton: document.getElementById("create-card-button"),
+    dialog: document.getElementById("card-dialog"),
+    pageUrl: window.location.origin + window.location.pathname,
 });
 
 const fireworks = createFireworks();
