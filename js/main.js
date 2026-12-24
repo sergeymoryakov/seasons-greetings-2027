@@ -3,6 +3,8 @@
 
 import { createSky } from "./sky.js";
 import { createAurora } from "./aurora.js";
+import { createLandscape } from "./landscape.js";
+import { createSnow } from "./snow.js";
 
 const canvases = {
     sky: document.getElementById("sky"),
@@ -128,4 +130,12 @@ window.addEventListener("pointermove", (e) => {
     targetWind = (e.clientX / view.width - 0.5) * 2;
 });
 
-initScene([createSky(), createAurora()]);
+// Back to front. Far snow is on the sky canvas, so it falls behind the trees.
+initScene([
+    createSky(),
+    createAurora(),
+    createSnow({ layer: "sky", density: 1.2, maxFlakes: 250, radius: [0.6, 1.3], speed: [15, 30], opacity: 0.6 }),
+    createLandscape(),
+    createSnow({ layer: "snow", density: 0.6, maxFlakes: 120, radius: [1.2, 2.2], speed: [30, 55], opacity: 0.8 }),
+    createSnow({ layer: "snow", density: 0.12, maxFlakes: 30, radius: [2.5, 4], speed: [60, 90], opacity: 0.9 }),
+]);

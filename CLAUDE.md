@@ -18,9 +18,9 @@ Project notes for Claude Code. Workspace rules: `~/Digital-Projects/CLAUDE.md`.
 
 ## Build steps
 - [x] 0 Skeleton (README, CLAUDE.md, .gitignore, LICENSE)
-- [ ] 1 Page structure, CSS variables, headline, pause + reduced motion
-- [ ] 2 Sky, stars, aurora
-- [ ] 3 Forest, cabin, layered snow
+- [x] 1 Page structure, CSS variables, headline, pause + reduced motion
+- [x] 2 Sky, stars, aurora
+- [x] 3 Forest, cabin, layered snow
 - [ ] 4 Plane and sleigh flybys
 - [ ] 5 New Year countdown (Helsinki time) + fireworks + preview button
 - [ ] 6 Personal greeting link `?to=&from=` + "Create your card" form (text only, no HTML injection)
