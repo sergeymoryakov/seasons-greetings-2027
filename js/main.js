@@ -5,6 +5,7 @@ import { createSky } from "./sky.js";
 import { createAurora } from "./aurora.js";
 import { createLandscape } from "./landscape.js";
 import { createSnow } from "./snow.js";
+import { createFlybys } from "./flybys.js";
 
 const canvases = {
     sky: document.getElementById("sky"),
@@ -134,6 +135,7 @@ window.addEventListener("pointermove", (e) => {
 initScene([
     createSky(),
     createAurora(),
+    createFlybys(),
     createSnow({ layer: "sky", density: 1.2, maxFlakes: 250, radius: [0.6, 1.3], speed: [15, 30], opacity: 0.6 }),
     createLandscape(),
     createSnow({ layer: "snow", density: 0.6, maxFlakes: 120, radius: [1.2, 2.2], speed: [30, 55], opacity: 0.8 }),

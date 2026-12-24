@@ -13,7 +13,8 @@ No photos, no frameworks, no build step.
 - Layered snow (behind and in front of the forest); move the mouse to change the wind
 - **Pause animation** button; respects the system "reduce motion" setting
 - Pauses itself when the browser tab is hidden (saves battery)
-- Planned: plane and sleigh flybys, New Year countdown with fireworks, personal greeting links
+- An airliner with real navigation lights (red left, green right, white strobes) and, now and then, Santa's sleigh
+- Planned: New Year countdown with fireworks, personal greeting links
 
 ## Run locally
 
@@ -34,6 +35,7 @@ js/sky.js         night-sky gradient and stars
 js/aurora.js      northern lights
 js/landscape.js   hills, pine forest, cabin (drawn once per resize)
 js/snow.js        snow layers
+js/flybys.js      airliner and sleigh crossing the sky
 js/random.js      seeded random numbers (same forest on every visit)
 ```
 
