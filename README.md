@@ -4,8 +4,8 @@ An animated winter greeting card that is drawn live in the browser: starry sky,
 northern lights, snowy pine forest, a cabin with a warm window and falling snow.
 No photos, no frameworks, no build step.
 
-- **Live:** <https://sergeymoryakov.github.io/seasons-greetings-2027/> (planned)
-- **Also at:** <https://greetings.moryakov.pro> (planned, temporary for the 2026/27 season)
+- **Live:** <https://greetings.moryakov.pro> (for the 2026/27 season)
+- **GitHub Pages address:** <https://sergeymoryakov.github.io/seasons-greetings-2027/> (redirects to the address above)
 
 ## Features
 

@@ -3,11 +3,12 @@
 Project notes for Claude Code. Workspace rules: `~/Digital-Projects/CLAUDE.md`.
 
 - **Name:** seasons-greetings-2027 ("Aurora Night over Finland")
-- **GitHub:** https://github.com/sergeymoryakov/seasons-greetings-2027 (to be created by Sergey on github.com)
-- **Live:** https://sergeymoryakov.github.io/seasons-greetings-2027/ (planned) and https://greetings.moryakov.pro (planned subdomain, temporary for the season)
+- **GitHub:** https://github.com/sergeymoryakov/seasons-greetings-2027
+- **Live:** https://greetings.moryakov.pro (live 2026-12-25, HTTPS enforced; github.io address redirects there). Temporary for the season: decide around 2027-01-07.
 - **Stack:** plain HTML, CSS, vanilla JS (ES modules). No dependencies, no build step.
 - **Run locally:** `python3 -m http.server 8000`, open http://localhost:8000
-- **Deploy:** GitHub Pages from `main`, root folder. Subdomain via a CNAME record at Namecheap + a `CNAME` file in the repo (step 8).
+- **Deploy:** GitHub Pages from `main`, root folder: every push to `main` goes live in about a minute. Subdomain: CNAME record `greetings` → `sergeymoryakov.github.io` in Namecheap cPanel Zone Editor + the `CNAME` file in the repo (created by GitHub; keep it).
+- **Take-down:** remove the custom domain in Settings → Pages, then delete the CNAME record in cPanel.
 - **Successor of:** `projects-2023/seasons-greetings` (left untouched).
 
 ## Decisions (2026-12-24)
@@ -25,5 +26,5 @@ Project notes for Claude Code. Workspace rules: `~/Digital-Projects/CLAUDE.md`.
 - [x] 5 New Year countdown (Helsinki time) + fireworks + preview button
 - [x] 6 Personal greeting link `?to=&from=` + "Create your card" form (text only, no HTML injection)
 - [x] 7 Social preview image, favicon, meta tags, performance pass
-- [ ] 8 gitleaks → push → GitHub Pages → greetings.moryakov.pro
-- [ ] 9 Log in PROJECT_CONTEXT, inventory, triage
+- [x] 8 gitleaks → push → GitHub Pages → greetings.moryakov.pro (live 2026-12-25)
+- [x] 9 Log in PROJECT_CONTEXT and triage (inventory is a 2026-11-23 snapshot, not updated)
